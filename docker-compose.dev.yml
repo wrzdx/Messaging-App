@@ -3,4 +3,18 @@ services:
     volumes:
       - ./api:/app
       - /app/node_modules
-    command: sh -c "npx prisma generate && npm run dev" 
+    depends_on:
+      - postgres
+    command: sh -c "npx prisma migrate dev && npm run dev"
+
+  postgres:
+    image: postgres:17
+    volumes:
+    - postgres_data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: messaging_app
+
+volumes:
+  postgres_data:
